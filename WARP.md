@@ -51,8 +51,7 @@ npx prettier --write .          # Format code
 uv sync                         # Install dependencies
 uv run python main.py          # Run server with uv
 
-# Traditional approach
-pip install -r requirements.txt  # If requirements.txt exists
+# Without uv: Python 3.13 or newer, no packages needed
 python main.py
 ```
 
@@ -95,7 +94,7 @@ const requiredFeatures = ["shader-f16", "chromium-experimental-subgroup-matrix"]
 
 The custom Python server (`main.py`) provides:
 - **Security**: Directory traversal protection
-- **HTML-only serving**: Restricts access to .html/.htm files
+- **Whole-directory serving**: Every file under the served directory can be fetched, including `.git/`. Only the index at `/` is limited to `.html` files, so use `--host 0.0.0.0` only on a network you trust
 - **Index generation**: Auto-generates file listing
 - **Development features**: No-cache headers, logging
 - **Graceful shutdown**: Signal handling
